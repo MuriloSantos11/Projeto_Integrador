@@ -1,6 +1,6 @@
 # ArenaSports
 
-Sistema web para criação e gerenciamento de torneios esportivos, equipes e partidas.
+Sistema web para a criação e gerenciamento de torneios esportivos, equipes e partidas.
 
 ## Tecnologias utilizadas
 
