@@ -865,15 +865,15 @@ footer {
     }
 }
 
-.hero-sesi {
+.hero-senai {
     background: linear-gradient(120deg, #0b132b, #111c38, #1c2d52);
 }
 
-.hero-sesi .hero-overlay {
+.hero-senai .hero-overlay {
     background: linear-gradient(95deg, #0b132bf0, #111c38c7);
 }
 
-.logo-sesi {
+.logo-senai {
     display: block;
     width: 150px;
     height: 100px;
