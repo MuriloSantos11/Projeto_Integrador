@@ -1,8 +1,6 @@
 # ArenaSports
 
-Sistema web para criação e gerenciamento de torneios esportivos, desenvolvido como Projeto Integrador do curso Técnico em Desenvolvimento de Sistemas do SENAI-SP.
-
-O ArenaSports permite cadastrar torneios, gerenciar equipes, organizar partidas, atualizar placares e acompanhar a classificação dos campeonatos.
+Sistema web para criação e gerenciamento de torneios esportivos, equipes e partidas.
 
 ## Tecnologias utilizadas
 
@@ -14,68 +12,44 @@ O ArenaSports permite cadastrar torneios, gerenciar equipes, organizar partidas,
 
 ## Funcionalidades
 
-### Torneios
-- Cadastrar torneios.
-- Listar e consultar torneios.
-- Atualizar informações.
-- Excluir torneios.
-
-### Equipes
-- Cadastrar equipes vinculadas a torneios.
-- Listar e consultar equipes.
-- Atualizar informações.
-- Excluir equipes.
-
-### Partidas
-- Cadastrar partidas.
-- Consultar partidas.
-- Atualizar informações.
-- Registrar e atualizar placares.
-- Excluir partidas.
-
-### Classificação
-- Consultar a classificação dos torneios com base nos resultados das partidas.
+- Cadastro, consulta, edição e exclusão de torneios.
+- Gerenciamento de equipes.
+- Cadastro e gerenciamento de partidas.
+- Atualização de placares.
+- Classificação dos torneios.
+- Integração entre frontend e API usando `fetch()`.
 
 ## Estrutura do projeto
 
 ```text
 ArenaSports/
-│
 ├── backend/
 │   ├── config/
-│   │   └── database.php
 │   ├── controllers/
 │   ├── helpers/
 │   └── routes/
-│       └── api.php
-│
 ├── database/
 │   └── arenasports.sql
-│
 ├── frontend/
 │   ├── css/
 │   ├── js/
-│   ├── index.html
-│   └── ...
-│
+│   └── index.html
 ├── .env.example
 ├── .gitignore
 └── README.md
 ```
 
-O arquivo `.env` deve ser criado localmente e não deve ser enviado ao GitHub.
+## Como executar
 
-## Configuração do banco de dados
+### 1. Banco de dados
 
-1. Instale o PostgreSQL e o pgAdmin.
-2. Crie um banco de dados chamado `arenasports`.
-3. Abra o Query Tool no pgAdmin.
-4. Execute o script `database/arenasports.sql`.
-5. Configure as credenciais de acesso no arquivo `.env`.
+- Instale o PostgreSQL.
+- Crie um banco chamado `arenasports`.
+- Execute o arquivo `database/arenasports.sql`.
 
-### Exemplo de configuração
+### 2. Configuração
 
-Copie o arquivo `.env.example`, renomeie a cópia para `.env` e configure os dados do PostgreSQL:
+Copie `.env.example` para `.env` e configure os dados de acesso ao PostgreSQL:
 
 ```env
 DB_HOST=127.0.0.1
@@ -85,108 +59,56 @@ DB_USER=postgres
 DB_PASSWORD=SUA_SENHA
 ```
 
-Substitua `SUA_SENHA` pela senha do usuário PostgreSQL do computador.
+### 3. Iniciar a API
 
-**Importante:** o arquivo `.env` contém informações privadas e não deve ser publicado no GitHub.
-
-## Como executar o projeto
-
-### Requisitos
-
-- PHP 8.0 ou superior.
-- Extensão PDO_PGSQL habilitada no PHP.
-- PostgreSQL.
-- Navegador atualizado.
-
-### 1. Iniciar a API
-
-Abra o terminal na pasta principal do projeto e execute:
+Na pasta principal do projeto, execute:
 
 ```bash
 php -S 127.0.0.1:8000 backend/routes/api.php
 ```
 
-A API ficará disponível em:
+### 4. Iniciar o frontend
 
-`http://127.0.0.1:8000`
-
-Para verificar se está funcionando, acesse:
-
-`http://127.0.0.1:8000/health`
-
-Resposta esperada:
-
-```json
-{
-  "status": "ok"
-}
-```
-
-### 2. Iniciar o frontend
-
-Abra um segundo terminal e entre na pasta `frontend`:
+Em outro terminal, execute:
 
 ```bash
 cd frontend
-```
-
-Inicie o servidor:
-
-```bash
 php -S 127.0.0.1:5500
 ```
 
-Abra o navegador e acesse:
+Acesse:
 
-`http://127.0.0.1:5500`
+- Frontend: http://127.0.0.1:5500
+- API: http://127.0.0.1:8000/health
 
-Com os dois servidores ativos e o banco configurado, o sistema poderá utilizar a API para consultar e gerenciar os dados.
+## Principais rotas da API
 
-## Rotas da API
-
-A API utiliza métodos HTTP para realizar as operações de gerenciamento.
-
-| Método | Rota | Descrição |
+| Método | Rota | Função |
 |---|---|---|
-| GET | `/health` | Verificar funcionamento da API |
 | GET | `/torneios` | Listar torneios |
 | POST | `/torneios` | Cadastrar torneio |
-| GET | `/torneios/{id}` | Consultar torneio |
 | PUT | `/torneios/{id}` | Atualizar torneio |
 | DELETE | `/torneios/{id}` | Excluir torneio |
-| GET | `/torneios/{id}/equipes` | Listar equipes do torneio |
-| GET | `/torneios/{id}/partidas` | Listar partidas do torneio |
-| GET | `/torneios/{id}/classificacao` | Consultar classificação |
 | GET | `/equipes` | Listar equipes |
 | POST | `/equipes` | Cadastrar equipe |
-| GET | `/equipes/{id}` | Consultar equipe |
 | PUT | `/equipes/{id}` | Atualizar equipe |
 | DELETE | `/equipes/{id}` | Excluir equipe |
 | GET | `/partidas` | Listar partidas |
 | POST | `/partidas` | Cadastrar partida |
-| GET | `/partidas/{id}` | Consultar partida |
 | PUT | `/partidas/{id}` | Atualizar partida |
-| PATCH | `/partidas/{id}/placar` | Atualizar placar |
 | DELETE | `/partidas/{id}` | Excluir partida |
+| PATCH | `/partidas/{id}/placar` | Atualizar placar |
 
-## Testes da API
+Também existem rotas para consultar equipes, partidas e classificação de um torneio.
 
-As rotas podem ser testadas utilizando ferramentas como:
+## Testes
 
-- Thunder Client, extensão do Visual Studio Code.
-- Postman.
-
-Os testes permitem verificar as operações de cadastro, consulta, atualização e exclusão dos registros.
+As rotas da API podem ser testadas utilizando Thunder Client ou Postman.
 
 ## Segurança
 
-- As credenciais do banco de dados são armazenadas no arquivo `.env`.
-- O arquivo `.env` está protegido pelo `.gitignore`.
-- As operações no banco utilizam consultas preparadas com PDO.
-- Os dados recebidos pela API passam por validações.
+As credenciais do banco ficam no arquivo `.env`, que não deve ser enviado ao GitHub. O arquivo `.env.example` contém apenas um modelo de configuração.
 
 ## Autor
 
-Desenvolvido por **Murilo Santos da Silva**, como Projeto Integrador do curso Técnico em Desenvolvimento de Sistemas do SENAI-SP.
-
-**Repositório:** https://github.com/MuriloSantos11/Projeto_Integrador
+Desenvolvido por **Murilo Santos** e **Felipe Scalfi** como Projeto Integrador do curso Técnico em Desenvolvimento de Sistemas.
