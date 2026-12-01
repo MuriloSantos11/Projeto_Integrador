@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArenaSports | Torneios</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-pagina="torneios">
+
+    <header class="topo">
+        <div class="container topo-conteudo">
+            <a href="index.html" class="marca">
+                <div class="marca-icone">AS</div>
+                <div class="marca-texto">
+                    <h1>ArenaSports</h1>
+                    <span>Gestão de Torneios Esportivos</span>
+                </div>
+            </a>
+
+            <nav class="nav-principal" aria-label="Menu principal">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="torneios.html" class="nav-link ativa">Torneios</a>
+                <a href="equipes.html" class="nav-link">Equipes</a>
+                <a href="partidas.html" class="nav-link">Partidas</a>
+                <a href="classificacao.html" class="nav-link">Classificação</a>
+            </nav>
+
+            <div class="status-api" id="status-api">
+                <span class="ponto"></span>
+                <span id="status-api-texto">Conectando...</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-banner">
+            <img src="img/card-torneios.jpg" alt="Troféu de torneio" class="page-banner-bg">
+            <div class="page-banner-overlay"></div>
+
+            <div>
+                <h2>Gerenciamento de Torneios</h2>
+                <p>Crie campeonatos, atualize datas e acesse equipes, partidas e classificação.</p>
+            </div>
+
+            <button type="button" class="botao" id="btn-novo-torneio">+ Novo Torneio</button>
+        </section>
+
+        <section class="painel">
+            <div class="barra-filtros">
+                <input type="search" id="filtro-torneio-busca" placeholder="Buscar por nome, esporte ou local...">
+
+                <select id="filtro-torneio-status">
+                    <option value="">Todos os status</option>
+                    <option value="aberto">Aberto</option>
+                    <option value="em_andamento">Em andamento</option>
+                    <option value="finalizado">Finalizado</option>
+                    <option value="cancelado">Cancelado</option>
+                </select>
+            </div>
+
+            <div class="tabela-responsiva">
+                <table class="tabela">
+                    <thead>
+                        <tr>
+                            <th>Torneio</th>
+                            <th>Esporte</th>
+                            <th>Período</th>
+                            <th>Local</th>
+                            <th>Resumo</th>
+                            <th>Status</th>
+                            <th class="col-acoes">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-torneios"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ArenaSports. Projeto Integrador - Banco de Dados.</p>
+    </footer>
+
+    <div class="modal-fundo" id="modal-torneio" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-torneio">
+            <div class="modal-cabecalho">
+                <h3 id="titulo-modal-torneio">Novo Torneio</h3>
+                <button type="button" class="btn-fechar" data-fechar="modal-torneio" aria-label="Fechar">&times;</button>
+            </div>
+
+            <form id="form-torneio" class="formulario">
+                <input type="hidden" id="torneio-id">
+                <div class="erro-form" id="erro-torneio" hidden></div>
+
+                <div class="grid-2">
+                    <label>
+                        Nome do Torneio *
+                        <input type="text" id="torneio-nome" maxlength="100" required placeholder="Ex: Copa Verão 2026">
+                    </label>
+
+                    <label>
+                        Esporte *
+                        <input type="text" id="torneio-esporte" maxlength="50" required placeholder="Ex: Futsal, Vôlei, Basquete">
+                    </label>
+                </div>
+
+                <div class="grid-3">
+                    <label>
+                        Data de Início *
+                        <input type="date" id="torneio-data-inicio" required>
+                    </label>
+
+                    <label>
+                        Data de Término *
+                        <input type="date" id="torneio-data-fim" required>
+                    </label>
+
+                    <label>
+                        Status
+                        <select id="torneio-status">
+                            <option value="aberto">Aberto</option>
+                            <option value="em_andamento">Em andamento</option>
+                            <option value="finalizado">Finalizado</option>
+                            <option value="cancelado">Cancelado</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label>
+                    Local do Torneio *
+                    <input type="text" id="torneio-local" maxlength="150" required placeholder="Ex: Ginásio Municipal">
+                </label>
+
+                <label>
+                    Descrição
+                    <textarea id="torneio-descricao" rows="3" placeholder="Regras gerais, categoria ou observações..."></textarea>
+                </label>
+
+                <div class="modal-rodape">
+                    <button type="button" class="botao secundario" data-fechar="modal-torneio">Cancelar</button>
+                    <button type="submit" class="botao">Salvar Torneio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-fundo" id="modal-confirmar" aria-hidden="true">
+        <div class="modal modal-pequeno" role="dialog" aria-modal="true" aria-labelledby="titulo-confirmar">
+            <div class="modal-cabecalho">
+                <h3 id="titulo-confirmar">Confirmar exclusão</h3>
+                <button type="button" class="btn-fechar" data-fechar="modal-confirmar" aria-label="Fechar">&times;</button>
+            </div>
+
+            <div class="formulario">
+                <p id="texto-confirmar"></p>
+
+                <div class="modal-rodape">
+                    <button type="button" class="botao secundario" data-fechar="modal-confirmar">Cancelar</button>
+                    <button type="button" class="botao perigo" id="btn-confirmar-exclusao">Excluir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+    <script src="js/script.js"></script>
+</body>
+</html>

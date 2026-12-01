@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ArenaSports - plataforma para organizar torneios esportivos, equipes e partidas.">
+    <title>ArenaSports | Início</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Banner principal com identidade SESI */
+        .hero-sesi {
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-height: 360px;
+            margin-top: 24px;
+            overflow: hidden;
+            border-radius: 20px;
+            color: white;
+            background: linear-gradient(120deg, #0b132b, #111c38, #1c2d52);
+            box-shadow: 0 12px 28px #0b132b29;
+        }
+
+        .hero-sesi .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 85% 20%, #ff6b1a30, transparent 35%),
+                linear-gradient(95deg, #0b132b, #111c38d9);
+        }
+
+        .hero-sesi .hero-conteudo {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+            padding: 42px 38px;
+        }
+
+        .logo-sesi-container {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 155px;
+            height: 105px;
+            margin-bottom: 22px;
+            padding: 12px;
+            border-radius: 14px;
+            background: white;
+            box-shadow: 0 8px 25px #00000040;
+        }
+
+        .logo-sesi {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .hero-sesi .hero-conteudo h2 {
+            margin: 0;
+            font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+            line-height: 1.02;
+            text-transform: uppercase;
+        }
+
+        .hero-sesi .hero-conteudo h2 span {
+            color: #ff6b1a;
+        }
+
+        .hero-sesi .hero-conteudo p {
+            margin: 14px 0 24px;
+            color: #ffffffdc;
+        }
+
+        @media (max-width: 720px) {
+            .hero-sesi .hero-conteudo {
+                padding: 28px 22px;
+            }
+
+            .logo-sesi-container {
+                width: 125px;
+                height: 85px;
+            }
+        }
+    </style>
+</head>
+
+<body data-pagina="inicio">
+
+    <!-- CABEÇALHO -->
+    <header class="topo">
+        <div class="container topo-conteudo">
+
+            <a href="index.html" class="marca">
+                <div class="marca-icone">AS</div>
+
+                <div class="marca-texto">
+                    <h1>ArenaSports</h1>
+                    <span>Gestão de Torneios Esportivos</span>
+                </div>
+            </a>
+
+            <nav class="nav-principal" aria-label="Menu principal">
+                <a href="index.html" class="nav-link ativa">Início</a>
+                <a href="torneios.html" class="nav-link">Torneios</a>
+                <a href="equipes.html" class="nav-link">Equipes</a>
+                <a href="partidas.html" class="nav-link">Partidas</a>
+                <a href="classificacao.html" class="nav-link">Classificação</a>
+            </nav>
+
+            <div class="status-api" id="status-api">
+                <span class="ponto"></span>
+                <span id="status-api-texto">Conectando...</span>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- BANNER PRINCIPAL SESI -->
+        <section class="hero hero-sesi">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-conteudo">
+
+                <div class="logo-sesi-container">
+                    <img
+                        src="img/logo-sesi.png"
+                        alt="Logo SESI"
+                        class="logo-sesi"
+                    >
+                </div>
+
+                <span class="hero-tag">
+                    Temporada 2026 • Sistema Integrado
+                </span>
+
+                <h2>
+                    Organize campeonatos com
+                    <span>energia de arena</span>
+                </h2>
+
+                <p>
+                    Crie torneios, inscreva equipes, agende confrontos,
+                    atualize placares e acompanhe a classificação.
+                </p>
+
+                <div class="hero-acoes">
+                    <a href="torneios.html" class="botao">
+                        Gerenciar Torneios
+                    </a>
+
+                    <a href="partidas.html" class="botao esmeralda">
+                        Lançar Partidas
+                    </a>
+
+                    <a href="classificacao.html" class="botao claro">
+                        Ver Classificação
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- INDICADORES DO SISTEMA -->
+        <section class="kpis" aria-label="Resumo do sistema">
+
+            <article class="kpi-card">
+                <span class="kpi-rotulo">Torneios Cadastrados</span>
+                <strong class="kpi-valor" id="kpi-torneios">0</strong>
+            </article>
+
+            <article class="kpi-card">
+                <span class="kpi-rotulo">Equipes Inscritas</span>
+                <strong class="kpi-valor" id="kpi-equipes">0</strong>
+            </article>
+
+            <article class="kpi-card">
+                <span class="kpi-rotulo">Partidas Agendadas/Jogadas</span>
+                <strong class="kpi-valor" id="kpi-partidas">0</strong>
+            </article>
+
+            <article class="kpi-card">
+                <span class="kpi-rotulo">Partidas Finalizadas</span>
+                <strong class="kpi-valor" id="kpi-finalizadas">0</strong>
+            </article>
+
+        </section>
+
+        <!-- ÁREAS DO SISTEMA -->
+        <div class="titulo-bloco">
+            <h3>Explore as Áreas do Sistema</h3>
+        </div>
+
+        <section class="grid-modulos">
+
+            <a href="torneios.html" class="card-modulo">
+
+                <div class="card-modulo-img">
+                    <img src="img/card-torneios.jpg"
+                         alt="Troféu de campeonato esportivo">
+
+                    <span class="card-modulo-badge">
+                        CRUD Completo
+                    </span>
+                </div>
+
+                <div class="card-modulo-corpo">
+                    <h4>Torneios</h4>
+
+                    <p>
+                        Cadastre competições, defina modalidades,
+                        datas, locais e acompanhe o status.
+                    </p>
+
+                    <span class="card-modulo-cta">
+                        Abrir página de Torneios &rarr;
+                    </span>
+                </div>
+
+            </a>
+
+            <a href="equipes.html" class="card-modulo">
+
+                <div class="card-modulo-img">
+                    <img src="img/card-equipes.jpg"
+                         alt="Equipe reunida em quadra iluminada">
+
+                    <span class="card-modulo-badge">
+                        Inscrições e Contatos
+                    </span>
+                </div>
+
+                <div class="card-modulo-corpo">
+                    <h4>Equipes</h4>
+
+                    <p>
+                        Gerencie os times participantes por torneio
+                        com nome, responsável, telefone e e-mail.
+                    </p>
+
+                    <span class="card-modulo-cta">
+                        Abrir página de Equipes &rarr;
+                    </span>
+                </div>
+
+            </a>
+
+            <a href="partidas.html" class="card-modulo">
+
+                <div class="card-modulo-img">
+                    <img src="img/card-partidas.jpg"
+                         alt="Bola e quadra sob iluminação de estádio">
+
+                    <span class="card-modulo-badge">
+                        Placares ao Vivo
+                    </span>
+                </div>
+
+                <div class="card-modulo-corpo">
+                    <h4>Partidas</h4>
+
+                    <p>
+                        Agende jogos, lance resultados e finalize
+                        confrontos rapidamente.
+                    </p>
+
+                    <span class="card-modulo-cta">
+                        Abrir página de Partidas &rarr;
+                    </span>
+                </div>
+
+            </a>
+
+        </section>
+
+        <!-- TORNEIOS E PARTIDAS RECENTES -->
+        <section class="grid-destaques">
+
+            <div class="painel">
+
+                <div class="cabecalho-secao">
+                    <div>
+                        <h3>Torneios Recentes</h3>
+
+                        <p class="subtitulo">
+                            Clique para gerenciar equipes ou classificação.
+                        </p>
+                    </div>
+
+                    <a href="torneios.html" class="btn-acao">
+                        Ver todos
+                    </a>
+                </div>
+
+                <div class="tabela-responsiva">
+                    <table class="tabela">
+
+                        <thead>
+                            <tr>
+                                <th>Torneio</th>
+                                <th>Esporte</th>
+                                <th>Status</th>
+                                <th class="col-acoes">Atalho</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="home-torneios"></tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+            <div class="painel">
+
+                <div class="cabecalho-secao">
+                    <div>
+                        <h3>Últimas Partidas</h3>
+
+                        <p class="subtitulo">
+                            Resultados e jogos programados.
+                        </p>
+                    </div>
+
+                    <a href="partidas.html" class="btn-acao">
+                        Ver todas
+                    </a>
+                </div>
+
+                <div class="tabela-responsiva">
+                    <table class="tabela">
+
+                        <thead>
+                            <tr>
+                                <th>Confronto</th>
+                                <th>Data</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="home-partidas"></tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>
+            &copy; 2026 ArenaSports. Projeto Integrador - Banco de Dados.
+        </p>
+    </footer>
+
+    <div
+        class="toast-container"
+        id="toast-container"
+        aria-live="polite">
+    </div>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

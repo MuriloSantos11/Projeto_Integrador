@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArenaSports | Equipes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-pagina="equipes">
+
+    <header class="topo">
+        <div class="container topo-conteudo">
+            <a href="index.html" class="marca">
+                <div class="marca-icone">AS</div>
+                <div class="marca-texto">
+                    <h1>ArenaSports</h1>
+                    <span>Gestão de Torneios Esportivos</span>
+                </div>
+            </a>
+
+            <nav class="nav-principal" aria-label="Menu principal">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="torneios.html" class="nav-link">Torneios</a>
+                <a href="equipes.html" class="nav-link ativa">Equipes</a>
+                <a href="partidas.html" class="nav-link">Partidas</a>
+                <a href="classificacao.html" class="nav-link">Classificação</a>
+            </nav>
+
+            <div class="status-api" id="status-api">
+                <span class="ponto"></span>
+                <span id="status-api-texto">Conectando...</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-banner">
+            <img src="img/card-equipes.jpg" alt="Equipe reunida na quadra" class="page-banner-bg">
+            <div class="page-banner-overlay"></div>
+
+            <div>
+                <h2>Gerenciamento de Equipes</h2>
+                <p>Inscreva times, mantenha contatos dos responsáveis e filtre por campeonato.</p>
+            </div>
+
+            <button type="button" class="botao" id="btn-nova-equipe">+ Nova Equipe</button>
+        </section>
+
+        <section class="painel">
+            <div class="barra-filtros">
+                <input type="search" id="filtro-equipe-busca" placeholder="Buscar por equipe ou responsável...">
+
+                <select id="filtro-equipe-torneio">
+                    <option value="">Todos os torneios</option>
+                </select>
+            </div>
+
+            <div class="tabela-responsiva">
+                <table class="tabela">
+                    <thead>
+                        <tr>
+                            <th>Equipe</th>
+                            <th>Torneio</th>
+                            <th>Responsável</th>
+                            <th>Telefone</th>
+                            <th>E-mail</th>
+                            <th class="col-acoes">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-equipes"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ArenaSports. Projeto Integrador - Banco de Dados.</p>
+    </footer>
+
+    <div class="modal-fundo" id="modal-equipe" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-equipe">
+            <div class="modal-cabecalho">
+                <h3 id="titulo-modal-equipe">Nova Equipe</h3>
+                <button type="button" class="btn-fechar" data-fechar="modal-equipe" aria-label="Fechar">&times;</button>
+            </div>
+
+            <form id="form-equipe" class="formulario">
+                <input type="hidden" id="equipe-id">
+                <div class="erro-form" id="erro-equipe" hidden></div>
+
+                <label>
+                    Torneio *
+                    <select id="equipe-torneio-id" required>
+                        <option value="">Selecione um torneio</option>
+                    </select>
+                </label>
+
+                <div class="grid-2">
+                    <label>
+                        Nome da Equipe *
+                        <input type="text" id="equipe-nome" maxlength="100" required placeholder="Ex: Tigres FC">
+                    </label>
+
+                    <label>
+                        Responsável *
+                        <input type="text" id="equipe-responsavel" maxlength="100" required placeholder="Ex: Carlos Silva">
+                    </label>
+                </div>
+
+                <div class="grid-2">
+                    <label>
+                        Telefone
+                        <input type="text" id="equipe-telefone" maxlength="20" placeholder="(11) 99999-9999">
+                    </label>
+
+                    <label>
+                        E-mail
+                        <input type="email" id="equipe-email" maxlength="120" placeholder="contato@equipe.com">
+                    </label>
+                </div>
+
+                <div class="modal-rodape">
+                    <button type="button" class="botao secundario" data-fechar="modal-equipe">Cancelar</button>
+                    <button type="submit" class="botao">Salvar Equipe</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-fundo" id="modal-confirmar" aria-hidden="true">
+        <div class="modal modal-pequeno" role="dialog" aria-modal="true" aria-labelledby="titulo-confirmar">
+            <div class="modal-cabecalho">
+                <h3 id="titulo-confirmar">Confirmar exclusão</h3>
+                <button type="button" class="btn-fechar" data-fechar="modal-confirmar" aria-label="Fechar">&times;</button>
+            </div>
+
+            <div class="formulario">
+                <p id="texto-confirmar"></p>
+
+                <div class="modal-rodape">
+                    <button type="button" class="botao secundario" data-fechar="modal-confirmar">Cancelar</button>
+                    <button type="button" class="botao perigo" id="btn-confirmar-exclusao">Excluir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+    <script src="js/script.js"></script>
+</body>
+</html>

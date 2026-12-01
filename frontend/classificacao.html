@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArenaSports | Classificação</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-pagina="classificacao">
+
+    <header class="topo">
+        <div class="container topo-conteudo">
+            <a href="index.html" class="marca">
+                <div class="marca-icone">AS</div>
+                <div class="marca-texto">
+                    <h1>ArenaSports</h1>
+                    <span>Gestão de Torneios Esportivos</span>
+                </div>
+            </a>
+
+            <nav class="nav-principal" aria-label="Menu principal">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="torneios.html" class="nav-link">Torneios</a>
+                <a href="equipes.html" class="nav-link">Equipes</a>
+                <a href="partidas.html" class="nav-link">Partidas</a>
+                <a href="classificacao.html" class="nav-link ativa">Classificação</a>
+            </nav>
+
+            <div class="status-api" id="status-api">
+                <span class="ponto"></span>
+                <span id="status-api-texto">Conectando...</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-banner">
+            <img src="img/hero-arena.jpg" alt="Arena esportiva" class="page-banner-bg">
+            <div class="page-banner-overlay"></div>
+
+            <div>
+                <h2>Tabela de Classificação</h2>
+                <p>Ranking atualizado com base nas partidas finalizadas (Vitória: 3 pts • Empate: 1 pt).</p>
+            </div>
+
+            <select id="filtro-classificacao-torneio" class="select-destaque" aria-label="Selecionar torneio">
+                <option value="">Selecione um torneio</option>
+            </select>
+        </section>
+
+        <section class="podio" id="podio-classificacao" hidden></section>
+
+        <section class="painel">
+            <div class="tabela-responsiva">
+                <table class="tabela">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Equipe</th>
+                            <th>Responsável</th>
+                            <th title="Jogos">J</th>
+                            <th title="Vitórias">V</th>
+                            <th title="Empates">E</th>
+                            <th title="Derrotas">D</th>
+                            <th title="Gols Pró">GP</th>
+                            <th title="Gols Contra">GC</th>
+                            <th title="Saldo de Gols">SG</th>
+                            <th title="Pontos">Pts</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-classificacao"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ArenaSports. Projeto Integrador - Banco de Dados.</p>
+    </footer>
+
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+    <script src="js/script.js"></script>
+</body>
+</html>
