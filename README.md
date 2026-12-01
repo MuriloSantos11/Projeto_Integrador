@@ -109,6 +109,6 @@ As rotas da API podem ser testadas utilizando Thunder Client ou Postman.
 
 As credenciais do banco ficam no arquivo `.env`, que não deve ser enviado ao GitHub. O arquivo `.env.example` contém apenas um modelo de configuração.
 
-## Autor
+## Autores
 
 Desenvolvido por **Murilo Santos** e **Felipe Scalfi** como Projeto Integrador do curso Técnico em Desenvolvimento de Sistemas.
