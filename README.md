@@ -93,3 +93,100 @@ Substitua `SUA_SENHA` pela senha do usuário PostgreSQL do computador.
 
 ### Requisitos
 
+- PHP 8.0 ou superior.
+- Extensão PDO_PGSQL habilitada no PHP.
+- PostgreSQL.
+- Navegador atualizado.
+
+### 1. Iniciar a API
+
+Abra o terminal na pasta principal do projeto e execute:
+
+```bash
+php -S 127.0.0.1:8000 backend/routes/api.php
+```
+
+A API ficará disponível em:
+
+`http://127.0.0.1:8000`
+
+Para verificar se está funcionando, acesse:
+
+`http://127.0.0.1:8000/health`
+
+Resposta esperada:
+
+```json
+{
+  "status": "ok"
+}
+```
+
+### 2. Iniciar o frontend
+
+Abra um segundo terminal e entre na pasta `frontend`:
+
+```bash
+cd frontend
+```
+
+Inicie o servidor:
+
+```bash
+php -S 127.0.0.1:5500
+```
+
+Abra o navegador e acesse:
+
+`http://127.0.0.1:5500`
+
+Com os dois servidores ativos e o banco configurado, o sistema poderá utilizar a API para consultar e gerenciar os dados.
+
+## Rotas da API
+
+A API utiliza métodos HTTP para realizar as operações de gerenciamento.
+
+| Método | Rota | Descrição |
+|---|---|---|
+| GET | `/health` | Verificar funcionamento da API |
+| GET | `/torneios` | Listar torneios |
+| POST | `/torneios` | Cadastrar torneio |
+| GET | `/torneios/{id}` | Consultar torneio |
+| PUT | `/torneios/{id}` | Atualizar torneio |
+| DELETE | `/torneios/{id}` | Excluir torneio |
+| GET | `/torneios/{id}/equipes` | Listar equipes do torneio |
+| GET | `/torneios/{id}/partidas` | Listar partidas do torneio |
+| GET | `/torneios/{id}/classificacao` | Consultar classificação |
+| GET | `/equipes` | Listar equipes |
+| POST | `/equipes` | Cadastrar equipe |
+| GET | `/equipes/{id}` | Consultar equipe |
+| PUT | `/equipes/{id}` | Atualizar equipe |
+| DELETE | `/equipes/{id}` | Excluir equipe |
+| GET | `/partidas` | Listar partidas |
+| POST | `/partidas` | Cadastrar partida |
+| GET | `/partidas/{id}` | Consultar partida |
+| PUT | `/partidas/{id}` | Atualizar partida |
+| PATCH | `/partidas/{id}/placar` | Atualizar placar |
+| DELETE | `/partidas/{id}` | Excluir partida |
+
+## Testes da API
+
+As rotas podem ser testadas utilizando ferramentas como:
+
+- Thunder Client, extensão do Visual Studio Code.
+- Postman.
+
+Os testes permitem verificar as operações de cadastro, consulta, atualização e exclusão dos registros.
+
+## Segurança
+
+- As credenciais do banco de dados são armazenadas no arquivo `.env`.
+- O arquivo `.env` está protegido pelo `.gitignore`.
+- As operações no banco utilizam consultas preparadas com PDO.
+- Os dados recebidos pela API passam por validações.
+
+## Autor
+
+Desenvolvido por **Murilo Santos da Silva**, como Projeto Integrador do curso Técnico em Desenvolvimento de Sistemas do SENAI-SP.
+
+**Repositório:** https://github.com/MuriloSantos11/Projeto_Integrador
