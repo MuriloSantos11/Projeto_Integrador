@@ -1,6 +1,8 @@
 # ArenaSports
 
-Sistema web para criação e gerenciamento de torneios esportivos. Permite cadastrar torneios, equipes e partidas, além de acompanhar resultados e classificações.
+Sistema web para criação e gerenciamento de torneios esportivos, desenvolvido como Projeto Integrador do curso Técnico em Desenvolvimento de Sistemas do SENAI-SP.
+
+O ArenaSports permite cadastrar torneios, gerenciar equipes, organizar partidas, atualizar placares e acompanhar a classificação dos campeonatos.
 
 ## Tecnologias utilizadas
 
@@ -12,62 +14,82 @@ Sistema web para criação e gerenciamento de torneios esportivos. Permite cadas
 
 ## Funcionalidades
 
-- Cadastrar, listar, consultar, atualizar e excluir torneios.
-- Cadastrar e gerenciar equipes.
-- Criar e gerenciar partidas.
-- Atualizar placares das partidas.
-- Consultar a classificação dos torneios.
-- Filtrar partidas por torneio, equipe e status.
+### Torneios
+- Cadastrar torneios.
+- Listar e consultar torneios.
+- Atualizar informações.
+- Excluir torneios.
+
+### Equipes
+- Cadastrar equipes vinculadas a torneios.
+- Listar e consultar equipes.
+- Atualizar informações.
+- Excluir equipes.
+
+### Partidas
+- Cadastrar partidas.
+- Consultar partidas.
+- Atualizar informações.
+- Registrar e atualizar placares.
+- Excluir partidas.
+
+### Classificação
+- Consultar a classificação dos torneios com base nos resultados das partidas.
 
 ## Estrutura do projeto
 
-- `frontend/`: arquivos da interface do sistema.
-- `backend/config/`: configuração da conexão com o banco.
-- `backend/controllers/`: funções responsáveis pelas operações da API.
-- `backend/database/`: script SQL para criação das tabelas.
-- `backend/helpers/`: funções auxiliares.
-- `backend/routes/`: definição das rotas da API.
-
-## Banco de dados
-
-1. Crie um banco de dados chamado `arenasports` no PostgreSQL.
-2. Execute o arquivo `backend/database/arenasports.sql`.
-3. Configure os dados de conexão em `backend/config/database.php`.
-
-## Como executar
-
-1. Instale o PHP com suporte ao PostgreSQL.
-2. Configure a conexão com o banco de dados.
-3. Abra o terminal na pasta do projeto.
-4. Inicie o servidor PHP com o comando:
-
-```bash
-php -S localhost:8000
-```
-
-5. Acesse a interface pelo navegador, conforme a localização dos arquivos do frontend.
-6. A API ficará disponível em:
-
 ```text
-http://localhost:8000/backend/routes/api.php
+ArenaSports/
+│
+├── backend/
+│   ├── config/
+│   │   └── database.php
+│   ├── controllers/
+│   ├── helpers/
+│   └── routes/
+│       └── api.php
+│
+├── database/
+│   └── arenasports.sql
+│
+├── frontend/
+│   ├── css/
+│   ├── js/
+│   ├── index.html
+│   └── ...
+│
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
-## API
+O arquivo `.env` deve ser criado localmente e não deve ser enviado ao GitHub.
 
-A API utiliza os métodos HTTP:
+## Configuração do banco de dados
 
-- `GET`: consultar dados.
-- `POST`: cadastrar dados.
-- `PUT`: atualizar dados.
-- `PATCH`: atualizar o placar.
-- `DELETE`: excluir dados.
+1. Instale o PostgreSQL e o pgAdmin.
+2. Crie um banco de dados chamado `arenasports`.
+3. Abra o Query Tool no pgAdmin.
+4. Execute o script `database/arenasports.sql`.
+5. Configure as credenciais de acesso no arquivo `.env`.
 
-Os principais recursos são:
+### Exemplo de configuração
 
-- `/torneios`
-- `/equipes`
-- `/partidas`
+Copie o arquivo `.env.example`, renomeie a cópia para `.env` e configure os dados do PostgreSQL:
 
-## Autor
+```env
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_NAME=arenasports
+DB_USER=postgres
+DB_PASSWORD=SUA_SENHA
+```
 
-Desenvolvido como projeto acadêmico do curso Técnico em Desenvolvimento de Sistemas.
+Substitua `SUA_SENHA` pela senha do usuário PostgreSQL do computador.
+
+**Importante:** o arquivo `.env` contém informações privadas e não deve ser publicado no GitHub.
+
+## Como executar o projeto
+
+### Requisitos
+
