@@ -1,6 +1,6 @@
 # ArenaSports
 
-Sistema web para a criação e gerenciamento de torneios esportivos, equipes e partidas.
+Sistema web para criação e gerenciamento de torneios esportivos, equipes e partidas.
 
 ## Tecnologias utilizadas
 
@@ -17,7 +17,7 @@ Sistema web para a criação e gerenciamento de torneios esportivos, equipes e p
 - Cadastro e gerenciamento de partidas.
 - Atualização de placares.
 - Classificação dos torneios.
-- Integração entre frontend e API usando `fetch()`.
+- Integração entre frontend e API utilizando `fetch()`.
 
 ## Estrutura do projeto
 
@@ -44,12 +44,12 @@ ArenaSports/
 ### 1. Banco de dados
 
 - Instale o PostgreSQL.
-- Crie um banco chamado `arenasports`.
-- Execute o arquivo `database/arenasports.sql`.
+- Crie um banco de dados chamado `arenasports`.
+- Execute o script `database/arenasports.sql`.
 
 ### 2. Configuração
 
-Copie `.env.example` para `.env` e configure os dados de acesso ao PostgreSQL:
+Copie o arquivo `.env.example` para `.env` e configure suas credenciais:
 
 ```env
 DB_HOST=127.0.0.1
@@ -76,7 +76,7 @@ cd frontend
 php -S 127.0.0.1:5500
 ```
 
-Acesse:
+Acesse o sistema:
 
 - Frontend: http://127.0.0.1:5500
 - API: http://127.0.0.1:8000/health
@@ -99,7 +99,7 @@ Acesse:
 | DELETE | `/partidas/{id}` | Excluir partida |
 | PATCH | `/partidas/{id}/placar` | Atualizar placar |
 
-Também existem rotas para consultar equipes, partidas e classificação de um torneio.
+O sistema também possui rotas para consultar equipes, partidas e classificação de cada torneio.
 
 ## Testes
 
@@ -107,7 +107,7 @@ As rotas da API podem ser testadas utilizando Thunder Client ou Postman.
 
 ## Segurança
 
-As credenciais do banco ficam no arquivo `.env`, que não deve ser enviado ao GitHub. O arquivo `.env.example` contém apenas um modelo de configuração.
+As credenciais do banco de dados ficam no arquivo `.env`, que não deve ser enviado ao GitHub. O `.env.example` contém apenas um modelo de configuração.
 
 ## Autores
 
