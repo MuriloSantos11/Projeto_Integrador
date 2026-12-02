@@ -1,12 +1,13 @@
 // ArenaSports - JavaScript
 
 const API_BASE = (() => {
-    const params = new URLSearchParams(location.search);
-    const salva = params.get('api') || localStorage.getItem('arenasports_api_url');
+    const local = ['localhost', '127.0.0.1'].includes(location.hostname);
 
-    return salva
-        ? salva.replace(/\/$/, '')
-        : location.port === '8000' ? '' : 'http://127.0.0.1:8000';
+    if (!local) return '';
+
+    return location.port === '8000'
+        ? ''
+        : 'http://127.0.0.1:8000';
 })();
 
 const $ = id => document.getElementById(id);
