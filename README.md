@@ -29,7 +29,8 @@ ArenaSports/
 │   ├── helpers/
 │   └── routes/
 ├── database/
-│   └── arenasports.sql
+│   ├── arenasports.sql
+│   └── migracao_local_torneio.sql
 ├── frontend/
 │   ├── css/
 │   ├── js/
@@ -46,6 +47,7 @@ ArenaSports/
 - Instale o PostgreSQL.
 - Crie um banco de dados chamado `arenasports`.
 - Execute o script `database/arenasports.sql`.
+- Se o banco já existir com o schema antigo, execute também `database/migracao_local_torneio.sql` (renomeia a coluna `local` para `local_torneio`).
 
 ### 2. Configuração
 
@@ -59,27 +61,22 @@ DB_USER=postgres
 DB_PASSWORD=SUA_SENHA
 ```
 
-### 3. Iniciar a API
+### 3. Iniciar a aplicação
 
 Na pasta principal do projeto, execute:
 
 ```bash
-php -S 127.0.0.1:8000 backend/routes/api.php
+php -S 127.0.0.1:8000 backend/index.php
 ```
 
-### 4. Iniciar o frontend
-
-Em outro terminal, execute:
-
-```bash
-cd frontend
-php -S 127.0.0.1:5500
-```
+Esse comando inicia a API em PHP e também serve os arquivos do frontend na mesma origem.
 
 Acesse o sistema:
 
-- Frontend: http://127.0.0.1:5500
+- Frontend: http://127.0.0.1:8000
 - API: http://127.0.0.1:8000/health
+
+> Observação: o frontend é escrito em JavaScript e conversa com o PostgreSQL apenas por meio da API em PHP (`fetch` → rotas PHP → PDO/pgsql). O navegador não acessa o banco diretamente.
 
 ## Principais rotas da API
 

@@ -1,13 +1,20 @@
 // ArenaSports - JavaScript
 
+// Quando o frontend é aberto diretamente (file://), usa a API local na porta 8000.
+// Quando é servido por outro servidor local (ex.: 5500), também aponta para a API na 8000.
+// Em produção (mesmo domínio) ou quando servido pelo próprio backend PHP, usa rotas relativas.
 const API_BASE = (() => {
-    const local = ['localhost', '127.0.0.1'].includes(location.hostname);
+    if (typeof window !== 'undefined' && window.ARENASPORTS_API_BASE) {
+        return String(window.ARENASPORTS_API_BASE).replace(/\/+$/, '');
+    }
 
-    if (!local) return '';
+    if (location.protocol === 'file:') return 'http://127.0.0.1:8000';
 
-    return location.port === '8000'
-        ? ''
-        : 'http://127.0.0.1:8000';
+    const local = ['localhost', '127.0.0.1', '::1'].includes(location.hostname);
+
+    if (!local || location.port === '8000') return '';
+
+    return `${location.protocol}//${location.hostname}:8000`;
 })();
 
 const $ = id => document.getElementById(id);

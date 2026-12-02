@@ -21,7 +21,24 @@ if (file_exists($caminhoEnv)) {
         }
 
         $chave = trim($partes[0]);
+
+        // Remove o prefixo "export " quando presente.
+        if (str_starts_with($chave, 'export ')) {
+            $chave = trim(substr($chave, 7));
+        }
+
         $valor = trim($partes[1]);
+
+        // Remove aspas simples ou duplas que envolvem o valor.
+        // Ex.: DB_PASSWORD="minha_senha" deve virar minha_senha.
+        if (strlen($valor) >= 2) {
+            $primeiro = $valor[0];
+            $ultimo = $valor[strlen($valor) - 1];
+
+            if (($primeiro === '"' && $ultimo === '"') || ($primeiro === "'" && $ultimo === "'")) {
+                $valor = substr($valor, 1, -1);
+            }
+        }
 
         if ($chave !== '' && getenv($chave) === false) {
             putenv("$chave=$valor");
